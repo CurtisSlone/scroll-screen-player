@@ -1,0 +1,28 @@
+{
+  "name": "scroll-scene-player",
+  "private": true,
+  "type": "module",
+  "description": "The scroll-paced scene player engine. One app, many presentations.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "new-presentation": "node scripts/new-presentation.mjs",
+    "capture": "node scripts/capture.mjs"
+  },
+  "dependencies": {
+    "animejs": "^4.4.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.0",
+    "@types/react-dom": "19.1.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "pdf-lib": "^1.17.1",
+    "puppeteer": "^23.10.4",
+    "typescript": "5.7.3",
+    "vite": "^6.0.7"
+  }
+}

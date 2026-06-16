@@ -1,0 +1,66 @@
+/* Scroll-Scene Player — design tokens (the single source of truth for the player's look).
+   Consumed by app/src/main.tsx. Edit here; the whole player follows. See DESIGN.md.
+   Ships neutral (warm paper + dark ink, one teal accent). Make it the operator's. */
+
+:root {
+  /* Surface — warm-dark (one accent over near-black) */
+  --ssp-bg: #0b0b0c;        /* the stage */
+  --ssp-raised: #1c1917;    /* cards / chips */
+  --ssp-edge: #292524;      /* vignette / depth */
+
+  /* Ink */
+  --ssp-ink: #fafaf9;       /* primary text (bone) */
+  --ssp-ink-soft: #a8a29e;  /* secondary text (ash) */
+  --ssp-hairline: #292524;  /* rules / borders */
+
+  /* Accent (primary + optional semantic) */
+  --ssp-accent: #b45309;    /* amber accent */
+  --ssp-warn: #d97706;      /* attention */
+  --ssp-alarm: #ce4a35;     /* danger */
+  --ssp-good: #3e8e41;      /* affirmative */
+
+  /* Type — see design/fonts.md for the full menu. Loaded & ready to swap:
+     display → 'Space Grotesk' | 'Anton' (impact) ; serif → 'Fraunces' | 'DM Serif Display'
+     ; mono → 'JetBrains Mono' | 'IBM Plex Mono'. Self-host custom faces from ../assets/fonts. */
+  --ssp-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ssp-font-display: 'Space Grotesk', var(--ssp-font-sans); /* headlines */
+  --ssp-font-serif: 'Fraunces', Georgia, 'Times New Roman', serif; /* editorial / quotes */
+  --ssp-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Code / terminal surfaces (native scenes) */
+  --ssp-code-bg: #15171c;
+  --ssp-code-ink: #eceae3;
+  --ssp-code-hairline: #2a2d33;
+
+  /* Motion */
+  --ssp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Type scale — confident, carousel-grade (lesson from the carousel deck).
+     Fluid via clamp so it holds from a 16:9 stage down to a portrait still.
+     See design/type-scale.md for the why and the per-role usage. */
+  --ssp-track-tight: -0.03em; /* display headlines: tight, confident */
+  --ssp-track-label: 0.14em; /* mono eyebrows / labels (uppercase) */
+  --ssp-leading-tight: 1.04; /* display headlines */
+  --ssp-leading-body: 1.5; /* support copy */
+  --ssp-size-display: clamp(48px, 8vw, 104px); /* hero headline */
+  --ssp-size-h2: clamp(34px, 5vw, 62px); /* scene title / section head */
+  --ssp-size-support: clamp(22px, 2.6vw, 38px); /* secondary copy */
+  --ssp-size-label: clamp(14px, 1.5vw, 26px); /* mono eyebrow / split label */
+  --ssp-size-caption: clamp(13px, 1.4vw, 23px); /* figure caption */
+
+  /* Diagram palette — the figure vocabulary, so live SVG scenes and generated PNGs
+     share ONE palette. Change a value here and both follow. In a scene, reference
+     these directly (fill="var(--ssp-fig-amber)") instead of a per-scene color object.
+     See design/diagrams.md. */
+  --ssp-fig-ground: #0b0b0c; /* diagram canvas */
+  --ssp-fig-card: #1c1917; /* container fill */
+  --ssp-fig-stroke: #44403c; /* container stroke */
+  --ssp-fig-hair: #292524; /* hairline / dashed enclave */
+  --ssp-fig-bone: #fafaf9; /* primary diagram text */
+  --ssp-fig-ash: #a8a29e; /* secondary diagram text */
+  --ssp-fig-amber: #b45309; /* accent fill / arrows */
+  --ssp-fig-adeep: #92400e; /* accent stroke (darker amber) */
+  --ssp-fig-soft: #2a1c0e; /* warm-dark callout fill */
+  --ssp-fig-cream: #fde9c8; /* text on amber */
+  --ssp-fig-softtxt: #fbbf24; /* soft amber emphasis text */
+}

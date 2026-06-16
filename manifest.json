@@ -1,0 +1,93 @@
+{
+  "$comment": "Structured backing for the Scroll-Scene Player ICM. CLAUDE.md routes via ROUTING.md; this mirrors the spaces, workflows, and conventions. Keep in sync with ROUTING.md.",
+
+  "meta": {
+    "name": "Scroll-Scene Player",
+    "kind": "ICM (Interpreted Context Methodology)",
+    "purpose": "help an operator build scroll-paced scene presentations and write the scripts in their own voice",
+    "format": "scroll down → next beat seeks + plays in the media, then holds until you scroll again",
+    "self_contained": true,
+    "router": "ROUTING.md",
+    "methodology": "METHODOLOGY.md",
+    "schema_version": 1
+  },
+
+  "spaces": {
+    "voice": {
+      "path": "voice/",
+      "role": "who's talking — the operator's voice; scripts authored in it",
+      "key_files": ["voice/VOICE.md", "voice/scripts/"]
+    },
+    "design": {
+      "path": "design/",
+      "role": "how it looks — the design system the player consumes",
+      "key_files": ["design/DESIGN.md", "design/tokens.css", "design/type-scale.md", "design/diagrams.md", "design/fonts.md"]
+    },
+    "assets": {
+      "path": "assets/",
+      "role": "logos, marks, backgrounds, custom faces",
+      "key_files": ["assets/svg/", "assets/images/", "assets/fonts/"]
+    },
+    "figures": {
+      "path": "figures/",
+      "role": "static diagrams — parametric SVG -> assets/images/fig-*.png at 2x, same palette as live scenes",
+      "key_files": ["figures/gen.py", "figures/README.md"],
+      "run": "python figures/gen.py",
+      "see": "design/diagrams.md (shared palette + vocabulary)"
+    },
+    "app": {
+      "path": "app/",
+      "role": "the engine — Vite + React scroll player; one app, many presentations",
+      "engine": "Vite · React 19 · TypeScript",
+      "consumes_design": "app/src/main.tsx imports design/tokens.css",
+      "modes": {
+        "media": "plays a finished video scroll-paced (seek + hold); timing computed from the scene list (durationInFrames or start) in app/src/lib/timeline.ts",
+        "native": "scenes are React + CSS components (app/src/scenes/) — animate on enter, advance on Space; no video"
+      },
+      "scene_kit": ["Terminal", "TitleCard", "BulletReveal", "BigNumber", "CodeReveal", "ComparisonSplit", "MoveOnSpace", "MediaFrame"],
+      "snippets": "app/src/lib/animation.ts (useTypewriter, useCountUp, useStagger, useReducedMotion, clamp/lerp/easeOutCubic); app/src/lib/text.tsx (accentize: *word* -> accent)",
+      "interaction": "scroll = move between beats; Space = movement within a beat (native scene `step`)",
+      "capture": "opt-in still export — `pnpm capture --slug <slug> [--format pdf] [--width --height]` (scripts/capture.mjs): screenshots each held beat at 2x with reduced motion emulated. See workflows/capture-stills.md"
+    },
+    "patterns": {
+      "path": "patterns/",
+      "role": "the how of native scenes (the techniques the kit + hooks are built from)",
+      "key_files": ["patterns/drive-modes.md", "patterns/step-gated-reveal.md", "patterns/draw-on-svg.md", "patterns/reduced-motion.md"]
+    },
+    "fonts": {
+      "path": "design/fonts.md",
+      "role": "curated font menu; swap display/serif/mono via --ssp-font-* tokens",
+      "defaults": {"sans": "Inter", "display": "Space Grotesk", "serif": "Fraunces", "mono": "JetBrains Mono"},
+      "also_loaded": ["Anton", "DM Serif Display", "IBM Plex Mono"]
+    }
+  },
+
+  "workflows": [
+    {"id": "build-a-presentation", "file": "workflows/build-a-presentation.md", "role": "orchestrator — end to end"},
+    {"id": "define-your-voice",    "file": "workflows/define-your-voice.md",    "role": "capture the operator's voice"},
+    {"id": "write-a-script",       "file": "workflows/write-a-script.md",       "role": "idea → beats, in voice"},
+    {"id": "add-a-presentation",   "file": "workflows/add-a-presentation.md",   "role": "media + scene list → playable"},
+    {"id": "native-scenes",        "file": "workflows/native-scenes.md",        "role": "animate a beat with code (terminal/SVG/chart; on-enter + on-Space). See patterns/."},
+    {"id": "theme-it",             "file": "workflows/theme-it.md",             "role": "style via design tokens"},
+    {"id": "capture-stills",       "file": "workflows/capture-stills.md",       "role": "opt-in still export — PNG per beat or carousel PDF (pnpm capture)"},
+    {"id": "generate-figures",     "file": "workflows/generate-figures.md",     "role": "static diagrams from parametric SVG (python figures/gen.py)"}
+  ],
+
+  "templates": ["templates/script.md", "templates/presentation.ts"],
+
+  "conventions": {
+    "slug": "one id shared across voice/scripts/<slug>.md, app/public/<slug>.<ext>, app/src/presentations/<slug>.ts",
+    "beats": "one idea per beat = one scene = one scroll section",
+    "timing": "scene list is the single source of truth; never hand-author start times",
+    "voice": "all script copy defers to voice/VOICE.md",
+    "design": "all look lives in design/tokens.css, never inline in the app"
+  },
+
+  "run": {
+    "first_time": "cd app && pnpm install",
+    "dev": "cd app && pnpm dev  (open ?p=<slug>)",
+    "build": "cd app && pnpm build",
+    "capture": "cd app && pnpm capture --slug <slug> [--format pdf] [--width 1080 --height 1350]",
+    "figures": "python figures/gen.py  (-> assets/images/fig-*.png)"
+  }
+}
